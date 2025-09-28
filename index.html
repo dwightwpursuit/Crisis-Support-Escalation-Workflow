@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Crisis Support Workflow Map</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #FF6B6B, #4ECDC4);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.9;
+        }
+        
+        .workflow-container {
+            padding: 30px;
+            position: relative;
+        }
+        
+        .workflow-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            position: relative;
+        }
+        
+        .flow-arrow {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            background: linear-gradient(to bottom, #4ECDC4, #44A08D);
+            z-index: 1;
+            top: 0;
+            bottom: 0;
+        }
+        
+        .workflow-step {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 30px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .step-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #4ECDC4;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .step-number {
+            background: linear-gradient(135deg, #FF6B6B, #4ECDC4);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5em;
+            margin: 0 auto;
+            border: 4px solid white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .step-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #2C3E50;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        
+        .step-description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .step-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .detail-box {
+            background: #F8F9FA;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 3px solid #4ECDC4;
+        }
+        
+        .detail-title {
+            font-weight: 600;
+            color: #2C3E50;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+        
+        .detail-content {
+            color: #666;
+            font-size: 0.85em;
+            line-height: 1.4;
+        }
+        
+        .automation-level {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+            color: white;
+        }
+        
+        .automation-high {
+            background: linear-gradient(135deg, #FF6B6B, #FF4757);
+            animation: pulse 2s infinite;
+        }
+        
+        .automation-medium {
+            background: linear-gradient(135deg, #FFA726, #FF9800);
+        }
+        
+        .automation-low {
+            background: linear-gradient(135deg, #66BB6A, #4CAF50);
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .timeline-badge {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            display: inline-block;
+            margin: 10px 0;
+        }
+        
+        .stakeholder-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+            justify-content: center;
+        }
+        
+        .stakeholder-tag {
+            background: rgba(78, 205, 196, 0.1);
+            color: #2C3E50;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            border: 1px solid rgba(78, 205, 196, 0.3);
+        }
+        
+        .decision-point {
+            background: linear-gradient(135deg, #FFE082, #FFD54F);
+            border-left: 5px solid #FFC107;
+        }
+        
+        .crisis-severity {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .severity-card {
+            text-align: center;
+            padding: 12px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+        
+        .severity-low {
+            background: linear-gradient(135deg, #52c41a, #73d13d);
+        }
+        
+        .severity-medium {
+            background: linear-gradient(135deg, #fa8c16, #ffa940);
+        }
+        
+        .severity-high {
+            background: linear-gradient(135deg, #f5222d, #ff4d4f);
+        }
+        
+        .outcome-metrics {
+            background: linear-gradient(135deg, #E8F5E8, #C8E6C9);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+            border-left: 5px solid #4CAF50;
+        }
+        
+        .metrics-title {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: #2E7D32;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .metric-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .metric-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #2E7D32;
+            margin-bottom: 5px;
+        }
+        
+        .metric-label {
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .workflow-legend {
+            background: #F8F9FA;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        
+        .legend-title {
+            font-size: 1.1em;
+            font-weight: 700;
+            color: #2C3E50;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .legend-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .legend-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+        
+        .icon-high { background: linear-gradient(135deg, #FF6B6B, #FF4757); }
+        .icon-medium { background: linear-gradient(135deg, #FFA726, #FF9800); }
+        .icon-low { background: linear-gradient(135deg, #66BB6A, #4CAF50); }
+        .icon-decision { background: linear-gradient(135deg, #FFE082, #FFD54F); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔄 Complete Crisis Support Escalation Workflow</h1>
+            <p>End-to-End Process Map with Automation Targets & Decision Points</p>
+        </div>
+        
+        <div class="workflow-container">
+            <div class="workflow-flow">
+                <div class="flow-arrow"></div>
+                
+                <!-- Step 1: Crisis Trigger -->
+                <div class="workflow-step">
+                    <div class="step-card">
+                        <div class="automation-level automation-high">🤖 HIGH AUTO</div>
+                        <div class="step-title">Crisis Trigger Detection</div>
+                        <div class="step-description">
+                            Multiple input channels monitored for crisis indicators and distress signals
+                        </div>
+                        <div class="timeline-badge">⏱️ Real-time Monitoring</div>
+                        <div class="step-details">
+                            <div class="detail-box">
+                                <div class="detail-title">Input Sources</div>
+                                <div class="detail-content">Text messages, phone calls, chat systems, email, in-person sessions, family reports</div>
+                            </div>
+                            <div class="detail-box">
+                                <div class="detail-title">Detection Methods</div>
+                                <div class="detail-content">NLP keyword matching, sentiment analysis, tone detection, behavioral pattern recognition</div>
+                            </div>
+                        </div>
+                        <div class="stakeholder-tags">
+                            <span class="stakeholder-tag">Client</span>
+                            <span class="stakeholder-tag">AI System</span>
+                            <span class="stakeholder-tag">Family/Support Network</span>
+                        </div>
+                    </div>
+                    
+                    <div class="step-number">1</div>
+                    
+                    <div class="step-card" style="opacity: 0.1;"></div>
+                </div>
+                
+                <!-- Step 2: Automated Assessment -->
+                <div class="workflow-step">
+                    <div class="step-card" style="opacity: 0.1;"></div>
+                    
+                    <div class="step-number">2</div>
+                    
+                    <div class="step-card">
+                        <div class="automation-level automation-high">🤖 HIGH AUTO</div>
+                        <div class="step-title">Automated Risk Assessment</div>
+                        <div class="step-description">
+                            AI-powered triage system evaluates severity using standardized clinical tools
+                        </div>
+                        <div class="timeline-badge">⏱️ 30-60 seconds</div>
+                        <div class="step-details">
+                            <div class="detail-box">
+                                <div class="detail-title">Assessment Tools</div>
+                                <div class="detail-content">Digital C-SSRS, PHQ-9, GAD-7, risk factor analysis, historical data integration</div>
+                            </div>
+                            <div class="detail-box">
+                                <div class="detail-title">AI Processing</div>
+                                <div class="detail-content">Machine learning risk models, pattern recognition, predictive scoring algorithms</div>
+                            </div>
+                        </div>
+                        <div class="crisis-severity">
+                            <div class="severity-card severity-low">LOW RISK<br>Score: 1-3</div>
+                            <div class="severity-card severity-medium">MEDIUM RISK<br>Score: 4-6</div>
+                            <div class="severity-card severity-high">HIGH RISK<br>Score: 7-10</div>
+                        </div>
+                        <div class="stakeholder-tags">
+                            <span class="stakeholder-tag">AI Assessment Engine</span>
+                            <span class="stakeholder-tag">Clinical Database</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Step 3: Decision Point -->
+                <div class="workflow-step">
+                    <div class="step-card decision-point">
+                        <div class="automation-level automation-high">🤖 HIGH AUTO</div>
+                        <div class="step-title">Intelligent Routing Decision</div>
+                        <div class="step-description">
+                            Automated routing logic determines appropriate response pathway based on risk level and available resources
+                        </div>
+                        <div class="timeline-badge">⏱️ Immediate (< 15 seconds)</div>
+                        <div class="step-details">
+                            <div class="detail-box">
+                                <div class="detail-title">Routing Factors</div>
+                                <div class="detail-content">Risk score, time of day, staff availability, client preferences, location, previous interventions</div>
+                            </div>
+                            <div class="detail-box">
+                                <div class="detail-title">Decision Logic</div>
+                                <div class="detail-content">Rule-based algorithms, resource optimization, escalation pathways, backup protocols</div>
+                            </div>
+                        </div>
+                        <div class="stakeholder-tags">
+                            <span class="stakeholder-tag">Routing Algorithm</span>
+                            <span class="stakeholder-tag">Resource Management System</span>
+                        </div>
+                    </div>
+                    
+                    <div class="step-number">3</div>
+                    
+                    <div class="step-card" style="opacity: 0.1;"></div>
+                </div>
+                
+                <!-- Step 4: Response Activation -->
+                <div class="workflow-step">
+                    <div class="step-card" style="opacity: 0.1;"></div>
+                    
+                    <div class="step-number">4</div>
+                    
+                    <div class="step-card">
+                        <div class="automation-level automation-high">🤖 HIGH AUTO</div>
+                        <div class="step-title">Response Team Activation</div>
+                        <div class="step-description">
+                            Automated notification system alerts appropriate responders and deploys immediate interventions
+                        </div>
+                        <div class="timeline-badge">⏱️ 1-2 minutes</div>
+                        <div class="step-details">
+                            <div class="detail-box">
+                                <div class="detail-title">Notification Methods</div>
+                                <div class="detail-content">SMS alerts, phone calls, email, push notifications, pager systems, mobile app alerts</div>
+                            </div>
+                            <div class="detail-box">
+                                <div class="detail-title">Response Teams</div>
+                                <div class="detail-content">Peer specialists, clinical staff, crisis counselors, mobile crisis teams, emergency services</div>
+                            </div>
+                        </div>
+                        <div class="stakeholder-tags">
+                            <span class="stakeholder-tag">Peer Specialists</span>
+                            <span class="stakeholder-tag">Clinical Staff</span>
+                            <span class="stakeholder-tag">Crisis Teams</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Step 5: Initial Response -->
+                <div class="workflow-step">
+                    <div class="step-card">
+                        <div class="automation-level automation-medium">🤖 MED AUTO</div>
+                        <div class="step-title">Initial Crisis Response</div>
+                        <div class="step-description">
+                            First responder (Peer Specialist) provides immediate support while system monitors and assists
+                        </div>
+                        <div class="timeline-badge">⏱️ 3-15 minutes</div>
+                        <div class="step-details">
+                            <div class="detail-box">
+                                <div class="detail-title">Human Response</div>
+                                <div class="detail-content">Active listening, de-escalation, safety assessment, emotional support, lived experience connection</div>
+                            </div>
+                            <div class="detail-box">
+                                <div class="detail-title">System Support</div>
+                                <div class="detail-content">Real-time coaching prompts, safety plan access, resource suggestions, backup escalation timers</div>
+                            </div>
+                        </div>
+                        <div class="stakeholder-tags">
+                            <span class="stakeholder-tag">Peer Specialist (Primary)</span>
+                            <span class="stakeholder-tag">Client</span>
+                            <span class="stakeholder-tag">AI Assistant</span>
+                        </div>
+                    </div>
+                    
+                    <div class="step-number">5</div>
+                    
+                    <div class="step-card" style="opacity: 0.1;"></div>
+                </div>
+                
+                <!-- Step 6: Escalation Decision -->
+                <div class="workflow-step">
+                    <div class="step-card" style="opacity: 0.1;"></div>
+                    
+                    <div class="step-number">6</div>
+                    
+                    <div class="step-card decision-point">
+                        <div class="automation-level automation-medium">🤖 MED AUTO</div>
+                        <div class="step-title">Escalation Assessment</div>
+                        <div class="step-description">
+                            Continuous monitoring determines if situation requires professional clinical intervention or emergency services
+                        </div>
+                        <div class="timeline-badge">⏱️ Ongoing monitoring</div>
+                        <div class="step-details">
+                            <div class="detail-box">
+                                <div class="detail-title">Escalation Triggers</div>
+                                <div class="detail-content">Imminent danger, weapons mentioned, substance use, psychosis, non-response to intervention</div>
+                            </div>
+                            <div class="detail-box">
+                                <div class="detail-title">Decision Factors</div>
+                                <div class="detail-content">Safety assessment, peer specialist judgment, protocol adherence, legal requirements</div>
+                            </div>
+                        </div>
+                        <div class="stakeholder-tags">
+                            <span class="stakeholder-tag">Peer Specialist</span>
+                            <span class="stakeholder-tag">Monitoring System</span>
+                            <span class="stakeholder-tag">Clinical Supervisor</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Step 7: Professional Intervention -->
+                <div class="workflow-step">
+                    <div class="step-card">
+                        <div class="automation-level automation-medium">🤖 MED AUTO</div>
+                        <div class="step-title">Professional Clinical Response</div>
+                        <div class="step-description">
+                            Licensed clinicians, mobile crisis teams, or emergency services provide specialized intervention
+                        </div>
+                        <div class="timeline-badge">⏱️ 5-30 minutes</div>
+                        <div class="step-details">
+                            <div class="detail-box">
+                                <div class="detail-title">Professional Services</div>
+                                <div class="detail-content">Licensed therapists, psychiatrists, mobile crisis teams, emergency medical services, police CIT</div>
+                            </div>
+                            <div class="detail-box">
+                                <div class="detail-title">Automated Support</div>
+                                <div class="detail-content">Warm handoff protocols, information transfer, GPS coordination, resource deployment</div>
+                            </div>
+                        </div>
+                        <div class="stakeholder-tags">
+                            <span class="stakeholder-tag">Licensed Clinicians</span>
+                            <span class="stakeholder-tag">Mobile Crisis Teams</span>
+                            <span class="stakeholder-tag">Emergency Services</span>
+                        </div>
+                    </div>
+                    
+                    <div class="step-number">7</div>
+                    
+                    <div class="step-card" style="opacity: 0.1;"></div>
+                </div>
+                
+                <!-- Step 8: Real-time Documentation -->
+                <div class="workflow-step">
+                    <div class="step-card" style="opacity: 0.1;"></div>
+                    
+                    <div class="step-number">8</div>
+                    
+                    <div class="step-card">
+                        <div class="automation-level automation-high">🤖 HIGH AUTO</div>
+                        <div class="step-title">Automated Documentation</div>
+                        <div class="step-description">
+                            System generates comprehensive incident reports, updates client records, and ensures regulatory compliance
+                        </div>
+                        <div class="timeline-badge">⏱️ Real-time + 1-hour summary</div>
+                        <div class="step-details">
+                            <div class="detail-box">
+                                <div class="detail-title">Documentation Types</div>
+                                <div class="detail-content">Incident reports, risk assessments, intervention logs, outcome summaries, compliance records</div>
+                            </div>
+                            <div class="detail-box">
+                                <div class="detail-title">System Integration</div>
+                                <div class="detail-content">EHR updates, insurance reporting, quality metrics, regulatory submissions, audit trails</div>
+                            </div>
+                        </div>
+                        <div class="stakeholder-tags">
+                            <span class="stakeholder-tag">Documentation System</span>
+                            <span class="stakeholder-tag">EHR Integration</span>
+                            <span class="stakeholder-tag">Compliance Engine</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Step 9: Follow-up Care -->
+                <div class="workflow-step">
+                    <div class="step-card">
+                        <div class="automation-level automation-medium">🤖 MED AUTO</div>
+                        <div class="step-title">Post-Crisis Care Coordination</div>
+                        <div class="step-description">
+                            Automated follow-up scheduling, safety plan updates, and ongoing support service coordination
+                        </div>
+                        <div class="timeline-badge">⏱️ 24-48 hours post-incident</div>
+                        <div class="step-details">
+                            <div class="detail-box">
+                                <div class="detail-title">Care Coordination</div>
+                                <div class="detail-content">Therapy appointments, medication management, support groups, case management, insurance authorization</div>
+                            </div>
+                            <div class="detail-box">
+                                <div class="detail-title">Automated Tasks</div>
+                                <div class="detail-content">Appointment scheduling, safety plan distribution, medication reminders, check-in scheduling</div>
+                            </div>
+                        </div>
+                        <div class="stakeholder-tags">
+                            <span class="stakeholder-tag">Care Coordinators</span>
+                            <span class="stakeholder-tag">Therapists</span>
+                            <span class="stakeholder-tag">Peer Specialists</span>
+                            <span class="stakeholder-tag">Support Network</span>
+                        </div>
+                    </div>
+                    
+                    <div class="step-number">9</div>
+                    
+                    <div class="step-card" style="opacity: 0.1;"></div>
+                </div>
+                
+                <!-- Step 10: Continuous Monitoring -->
+                <div class="workflow-step">
+                    <div class="step-card" style="opacity: 0.1;"></div>
+                    
+                    <div class="step-number">10</div>
+                    
+                    <div class="step-card">
+                        <div class="automation-level automation-high">🤖 HIGH AUTO</div>
+                        <div class="step-title">Ongoing Monitoring & Analysis</div>
+                        <div class="step-description">
+                            System tracks client progress, identifies patterns, and improves future crisis prediction and response
+                        </div>
+                        <div class="timeline-badge">⏱️ Continuous (weeks/months)</div>
+                        <div class="step-details">
+                            <div class="detail-box">
+                                <div class="detail-title">Monitoring Activities</div>
+                                <div class="detail-content">Progress tracking, pattern analysis, risk factor updates, early warning detection, outcome measurement</div>
+                            </div>
+                            <div class="detail-box">
+                                <div class="detail-title">System Learning</div>
+                                <div class="detail-content">ML model improvement, protocol optimization, resource allocation analysis, quality metrics</div>
+                            </div>
+                        </div>
+                        <div class="stakeholder-tags">
+                            <span class="stakeholder-tag">Analytics Engine</span>
+                            <span class="stakeholder-tag">Quality Assurance</span>
+                            <span class="stakeholder-tag">Peer Specialists</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Outcome Metrics -->
+            <div class="outcome-metrics">
+                <div class="metrics-title">📊 Expected Workflow Outcomes & Performance Metrics</div>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">< 2 min</div>
+                        <div class="metric-label">Crisis Detection to Response</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">95%+</div>
+                        <div class="metric-label">Risk Assessment Accuracy</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">80%</div>
+                        <div class="metric-label">Automated Processing</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">100%</div>
+                        <div class="metric-label">Documentation Compliance</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">24/7</div>
+                        <div class="metric-label">System Availability</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">85%</div>
+                        <div class="metric-label">Successful De-escalation</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Workflow Legend -->
+            <div class="workflow-legend">
+                <div class="legend-title">🔑 Workflow Legend & Automation Levels</div>
+                <div class="legend-items">
+                    <div class="legend-item">
+                        <div class="legend-icon icon-high"></div>
+                        <span><strong>High Automation:</strong> 90%+ automated processing, minimal human intervention required</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-icon icon-medium"></div>
+                        <span><strong>Medium Automation:</strong> 50-70% automated, human judgment and oversight required</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-icon icon-low"></div>
+                        <span><strong>Low Automation:</strong> Human-driven with automated support and documentation</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-icon icon-decision"></div>
+                        <span><strong>Decision Points:</strong> Critical junctures requiring assessment and routing decisions</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Add interactive hover effects
+        document.querySelectorAll('.step-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                if (this.style.opacity !== '0.1') {
+                    this.style.transform = 'translateY(-8px)';
+                    this.style.boxShadow = '0 20px 40px rgba(0, 0, 0, 0.2)';
+                }
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                if (this.style.opacity !== '0.1') {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = '0 10px 25px rgba(0, 0, 0, 0.1)';
+                }
+            });
+        });
+        
+        // Animate step numbers on scroll
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px 0px -100px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.transform = 'scale(1.1)';
+                    setTimeout(() => {
+                        entry
